@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infutrix - Digital Solutions Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#15203A",
+              cream: "#fdf8f3",
+            },
+            keyframes: {
+              marquee: {
+                "0%": { transform: "translateX(100%)" },
+                "100%": { transform: "translateX(-100%)" },
+              },
+              slideLoop: {
+                from: { transform: "translateX(0)" },
+                to: { transform: "translateX(-50%)" },
+              },
+            },
+            animation: {
+              marquee: "marquee 15s linear infinite",
+              slideLoop: "slideLoop 20s linear infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  animation: marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.brand-image {
+  filter: grayscale(0%);
+  transition: filter 0.3s ease;
+  opacity: 0.7;
+  max-width: 120px;
+  max-height: 60px;
+  object-fit: contain;
+}
+ .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding-left: 0.5rem;
+  }
+  .accordion-item.active .accordion-header span {
+    transform: rotate(90deg);
+  }
+
+
+     .tabs-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 1.25rem;
+  }
+
+  .tab-button {
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 0.5rem 0;
+    font-weight: 500;
+    cursor: pointer;
+    color: #6b7280; /* gray */
+    transition: color .18s ease;
+  }
+
+  .tab-button:hover { color: #f97316; } /* orange on hover */
+
+  /* underline element (hidden unless active) */
+  .tab-button .underline {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 3px;
+    width: 100%;
+    background: #f97316;
+    border-radius: 2px;
+    display: none;
+  }
+
+  /* active tab look */
+  .tab-button.active {
+    color: #111827; /* dark text */
+    font-weight: 600;
+  }
+  .tab-button.active .underline { display: block; }
+
+      
+      .faq-item {
+        transition: all 0.3s ease;
+      }
+      
+      .faq-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      
+      .faq-item.active .faq-content {
+        max-height: 200px;
+      }
+      
+      .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+      }
+      
+      .slide-container {
+        display: flex;
+        gap: 0;
+        align-items: center;
+        animation: slideLoop 30s linear infinite;
+        will-change: transform;
+      }
+      
+      .carousel-card {
+        min-width: 280px;
+        margin-right: 20px;
+        flex-shrink: 0;
+        transition: all 0.5s ease;
+        filter: grayscale(80%);
+        opacity: 0.6;
+        transform: scale(0.9);
+      }
+      
+      .carousel-card.active {
+        filter: grayscale(0%);
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+    </style>
+    <!-- Scripts -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Tab switching
+    const tabButtons = document.querySelectorAll(".tab-button");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+
+        tabButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        tabContents.forEach(tc => {
+          tc.classList.add("hidden");
+          tc.classList.remove("active");
+        });
+
+        document.getElementById(target).classList.remove("hidden");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // Accordion
+    document.querySelectorAll(".accordion-header").forEach(header => {
+      header.addEventListener("click", () => {
+        const item = header.parentElement;
+        item.classList.toggle("active");
+        const content = item.querySelector(".accordion-content");
+
+        if (item.classList.contains("active")) {
+          content.style.maxHeight = content.scrollHeight + "px";
+        } else {
+          content.style.maxHeight = null;
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+<!-- Hero Section -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFUTRIX Hero Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .floating-icon {
+            position: absolute;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite, glow 3s ease-in-out infinite alternate;
+        }
+        
+        .floating-icon:nth-child(1) { animation-delay: 0s, 0s; }
+        .floating-icon:nth-child(2) { animation-delay: -1s, -0.5s; }
+        .floating-icon:nth-child(3) { animation-delay: -2s, -1s; }
+        .floating-icon:nth-child(4) { animation-delay: -3s, -1.5s; }
+        .floating-icon:nth-child(5) { animation-delay: -4s, -2s; }
+        .floating-icon:nth-child(6) { animation-delay: -5s, -2.5s; }
+        .floating-icon:nth-child(7) { animation-delay: -1.5s, -0.75s; }
+        .floating-icon:nth-child(8) { animation-delay: -2.5s, -1.25s; }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+        
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.3), 0 0 10px rgba(255, 255, 255, 0.2), 0 0 15px rgba(255, 255, 255, 0.1);
+                filter: brightness(1);
+            }
+            100% {
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.4), 0 0 30px rgba(255, 255, 255, 0.2);
+                filter: brightness(1.2);
+            }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #1e40af 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('/public/bg.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Responsive positioning for icons */
+        .icon-1 { top: 15%; left: 8%; }
+        .icon-2 { top: 25%; right: 12%; }
+        .icon-3 { top: 45%; left: 5%; }
+        .icon-4 { top: 65%; right: 8%; }
+        .icon-5 { top: 75%; left: 15%; }
+        .icon-6 { top: 35%; right: 25%; }
+        .icon-7 { top: 55%; left: 25%; }
+        .icon-8 { top: 85%; right: 20%; }
+        
+        @media (max-width: 768px) {
+            .floating-icon {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="relative px-4 py-8 text-center text-white overflow-hidden"
+  style="background-image: url('/public/bg.png'); background-size: cover; background-repeat: no-repeat; background-position: center; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;">
+ <button class="text-white absolute left-0">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+        </svg>
+      </button>
+
+      <!-- Center: Logo -->
+      <div class="flex justify-center">
+        <img src="/public/logo.png" alt="Infutrix Logo" class="h-10 w-auto" />
+      </div>
+  <!-- Glowing icons -->
+  <div class="absolute inset-0 pointer-events-none">
+    
+    <img src="/public/animation.png" class="floating-glow top-20 right-1/6 w-6 h-6" />
+    <img src="/public/star.png" class="floating-glow top-14 right-1/2 w-6 h-6" />
+    <img src="/public/brain.png" class="floating-glow bottom-12 left-1/5 w-8 h-8" />
+    <img src="/public/header.png" class="floating-glow bottom-8 left-1/2 w-7 h-7" />
+    <img src="/public/animation.png" class="floating-glow bottom-16 right-1/4 w-8 h-8" />
+   
+  <img src="/public/brain.png" class="floating-glow top-20 right-1/4 w-6 h-6" />
+   
+    <img src="/public/brain.png" class="floating-glow bottom-12 left-1/5 w-8 h-8" />
+    <img src="/public/star.png" class="floating-glow bottom-8 right-2/3 w-7 h-7" />
+    <img src="/public/animation.png" class="floating-glow bottom-16 right-1/4 w-8 h-8" />
+  </div>
+
+  <div class="relative max-w-lg mx-auto text-center">
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold text-white mb-6 mt-10 leading-snug">
+      Business Wins Made <br />
+      Simple with Adaptive <br />
+      Innovation
+    </h1>
+
+    <!-- Subtext -->
+    <p class="text-base text-gray-200 mb-8 leading-relaxed">
+      Infutrix partners with innovative companies, <br />
+      from startups to Fortune 500, leading <br />
+      software engineering and AI expertise.
+    </p>
+
+    <!-- Buttons -->
+    <div class="flex flex-wrap justify-center gap-2.5">
+      <button class="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-semibold text-base transition-colors mb-10">
+        Talk To An Expert
+      </button>
+      <button class="border-2 border-gray-300 hover:border-gray-200 text-black bg-white px-8 py-3 rounded-lg font-semibold text-base transition-colors mb-10">
+        Know More
+      </button>
+    </div>
+  </div>
+</main>
+
+<style>
+@keyframes glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); filter: drop-shadow(0 0 5px rgba(255,255,255,0.6)); }
+  50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 15px rgba(255,255,255,0.9)); }
+}
+
+.floating-glow {
+  position: absolute;
+  animation: glow 4s ease-in-out infinite;
+}
+
+/* Different speeds for variety */
+.floating-glow:nth-child(1) { animation-duration: 4s; }
+.floating-glow:nth-child(2) { animation-duration: 6s; }
+.floating-glow:nth-child(3) { animation-duration: 5s; }
+.floating-glow:nth-child(4) { animation-duration: 7s; }
+.floating-glow:nth-child(5) { animation-duration: 5.5s; }
+.floating-glow:nth-child(6) { animation-duration: 6.5s; }
+</style>
+
+
+<style>
+@keyframes glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); filter: drop-shadow(0 0 5px rgba(255,255,255,0.6)); }
+  50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 15px rgba(255,255,255,0.9)); }
+}
+
+.floating-glow {
+  position: absolute;
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* Randomized speeds */
+.floating-glow:nth-child(1) { animation-duration: 4s; }
+.floating-glow:nth-child(2) { animation-duration: 6s; }
+.floating-glow:nth-child(3) { animation-duration: 5s; }
+.floating-glow:nth-child(4) { animation-duration: 7s; }
+.floating-glow:nth-child(5) { animation-duration: 4.5s; }
+.floating-glow:nth-child(6) { animation-duration: 6.5s; }
+.floating-glow:nth-child(7) { animation-duration: 5.5s; }
+.floating-glow:nth-child(8) { animation-duration: 7.5s; }
+</style>
+
+
+<style>
+@keyframes glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); filter: drop-shadow(0 0 5px rgba(255,255,255,0.6)); }
+  50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 15px rgba(255,255,255,0.9)); }
+}
+
+.floating-glow {
+  position: absolute;
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* Randomize speeds for variety */
+.floating-glow:nth-child(1) { animation-duration: 4s; }
+.floating-glow:nth-child(2) { animation-duration: 6s; }
+.floating-glow:nth-child(3) { animation-duration: 5s; }
+.floating-glow:nth-child(4) { animation-duration: 7s; }
+</style>
+
+</body>
+</html>
+    <!-- Brands Marquee Section -->
+    <section class="bg-[#fdf8f3] text-gray-900 py-12 px-4">
+  <div class="max-w-sm mx-auto">
+    <h2 class="text-2xl font-bold mb-8 text-center">
+      Brands That <span class="text-orange-500">Believe</span> In Us
+    </h2>
+
+    <div class="marquee-container">
+      <div class="marquee-track">
+        <!-- First set -->
+        <img src="/public/astrotalk.png" alt="AstroTalk" class="brand-image" />
+        <img src="/public/ahigh.png" alt="AppyHigh" class="brand-image" />
+        <img src="/public/atlabs.png" alt="AT Labs" class="brand-image" />
+        <img src="/public/hmel.png" alt="HMEL" class="brand-image" />
+        <img src="/public/tax.png" alt="TaxSpanner" class="brand-image" />
+
+        <!-- Duplicate set for seamless loop -->
+        <img src="/public/astrotalk.png" alt="AstroTalk" class="brand-image" />
+        <img src="/public/ahigh.png" alt="AppyHigh" class="brand-image" />
+        <img src="/public/atlabs.png" alt="AT Labs" class="brand-image" />
+        <img src="/public/hmel.png" alt="HMEL" class="brand-image" />
+        <img src="/public/tax.png" alt="TaxSpanner" class="brand-image" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Partner Section -->
+    <section class="bg-white text-gray-900 py-12 px-4">
+  <div class="max-w-2xl mx-auto text-center">
+    <h2 class="text-3xl font-bold leading-snug  mb-5">
+      Your End-To-End <br />
+      Partner For Innovation, <br />
+      <span class="text-orange-600 ">Growth, And Impact</span>
+    </h2>
+ 
+
+        
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-[#fdf8f3] rounded-xl p-6 text-center shadow-sm">
+            <h3 class="text-3xl font-bold text-orange-600 mb-2">20+</h3>
+            <p class="text-gray-700 text-xs font-medium">Industries Mastered</p>
+          </div>
+          <div class="bg-[#fdf8f3] rounded-xl p-6 text-center shadow-sm">
+            <h3 class="text-3xl font-bold text-orange-600 mb-2">50+</h3>
+            <p class="text-gray-700 text-xs font-medium">AI Evangelists And Thought Leaders</p>
+          </div>
+          <div class="bg-[#fdf8f3] rounded-xl p-6 text-center shadow-sm">
+            <h3 class="text-3xl font-bold text-orange-600 mb-2">10+</h3>
+            <p class="text-gray-700 text-xs font-medium">Legacy Process Transformed</p>
+          </div>
+          <div class="bg-[#fdf8f3] rounded-xl p-6 text-center shadow-sm">
+            <h3 class="text-3xl font-bold text-orange-600 mb-2">150+</h3>
+            <p class="text-gray-700 text-xs font-medium">AI Solutions Designed And Delivered</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- IITian-Engineered Section -->
+<section class="bg-[#fdf8f3] text-gray-900 py-12 px-4">
+  <div class="max-w-2xl mx-auto text-center">
+    <h2 class="text-3xl font-bold leading-snug">
+      IITian- Engineered <br />
+      <span class="text-orange-600">Full-Spectrum</span> AI-Driven <br />
+      Solutions
+    </h2>
+    <p class="text-base text-gray-700 mt-4 ">
+      Your challenges inspire the AI solutions we engineer.
+    </p>
+  </div>
+</section>
+
+
+<!-- AI Development Partner Section with Tabs -->
+<section class="bg-[#fdf8f3] text-gray-900 py-8 px-2">
+  <div class="max-w-sm mx-auto">
+    <!-- Tabs -->
+   <div class="tabs-row" role="tablist" aria-label="AI tabs">
+  <!-- data-tab must exactly match the id of the content below -->
+  <button class="tab-button active" data-tab="ai-lab" type="button">AI Lab <span class="underline"></span></button>
+  <button class="tab-button" data-tab="catalyst-app" type="button">Catalyst App <span class="underline"></span></button>
+  <button class="tab-button" data-tab="startup-edge" type="button">Startup's Edge <span class="underline"></span></button>
+  <button class="tab-button" data-tab="scalex" type="button">ScaleX <span class="underline"></span></button>
+</div>
+    <!-- Tab Contents -->
+    <div id="ai-lab" class="tab-content active">
+      <div class="relative">
+        <div class="mb-6">
+           <h2 class="text-3xl font-bold mb-4">Your AI Development Partner</h2>
+      <p class="text-base text-gray-700 mb-6">
+        Delivering future-ready AI solutions to pace up growth, optimize operations, and revolutionize your business.
+      </p>
+        </div>
+
+        <!-- Benefits List -->
+        <div class="space-y-4 mb-6">
+          <div class="flex items-center space-x-3">
+            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+            <span class="text-base text-gray-900">Accelerate Operational Excellence</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+            <span class="text-base text-gray-900">Revolutionize Customer <br>Experiences</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+            <span class="text-base text-gray-900">Unlock Strategic Data Insights</span>
+          </div>
+        </div>
+
+        <!-- Bottom-right Image -->
+        <img src="/public/brimg.png" alt="AI Stack" class="absolute right-0 bottom-0 w-24" />
+      </div>
+
+      <!-- Accordion (AI Services) -->
+      <div class="bg-white rounded-lg p-4 ">
+       <div class="accordion-item">
+  <button class="accordion-header flex items-center gap-2 w-full py-2 font-medium text-gray-900">
+    Agentic AI
+    <span class="text-orange-500 text-lg">↗</span>
+  </button>
+  <div class="accordion-content text-sm text-gray-700">
+    Agentic AI helps automate workflows and decision-making using intelligent agents.
+  </div>
+</div>
+
+<div class="accordion-item">
+  <button class="accordion-header flex items-center gap-2 w-full py-2 font-medium text-gray-900">
+    Computer Vision
+    <span class="text-orange-500 text-lg">↗</span>
+  </button>
+  <div class="accordion-content text-sm text-gray-700">
+    Computer Vision solutions for image recognition, defect detection, and more.
+  </div>
+</div>
+
+<div class="accordion-item">
+  <button class="accordion-header flex items-center gap-2 w-full py-2 font-medium text-gray-900">
+    Generative AI
+    <span class="text-orange-500 text-lg">↗</span>
+  </button>
+  <div class="accordion-content text-sm text-gray-700">
+    Generative AI for creating text, images, and content with precision.
+  </div>
+</div>
+
+<div class="accordion-item">
+  <button class="accordion-header flex items-center gap-2 w-full py-2 font-medium text-gray-900">
+    Retrieval Augmented Generation
+    <span class="text-orange-500 text-lg">↗</span>
+  </button>
+  <div class="accordion-content text-sm text-gray-700">
+    Improve AI responses with retrieval-augmented techniques.
+  </div>
+</div>
+
+<div class="accordion-item">
+  <button class="accordion-header flex items-center gap-2 w-full py-2 font-medium text-gray-900">
+    MCP Development
+    <span class="text-orange-500 text-lg">↗</span>
+  </button>
+  <div class="accordion-content text-sm text-gray-700">
+    MCP development for scalable, modular AI-driven platforms.
+  </div>
+</div>
+
+      </div>
+    </div>
+
+    <!-- Other Tabs -->
+    <div id="catalyst-app" class="tab-content hidden">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold mb-4">Catalyst App</h2>
+        <p class="text-base text-gray-700 mb-6">
+          Accelerate your app development with our catalyst framework for rapid prototyping and deployment.
+        </p>
+        <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+          Learn More
+        </button>
+      </div>
+    </div>
+
+    <div id="startup-edge" class="tab-content hidden">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold mb-4">Startup's Edge</h2>
+        <p class="text-base text-gray-700 mb-6">
+          Give your startup the competitive edge with our comprehensive technology solutions and mentorship.
+        </p>
+        <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+          Get Started
+        </button>
+      </div>
+    </div>
+
+    <div id="scalex" class="tab-content hidden">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold mb-4">ScaleX</h2>
+        <p class="text-base text-gray-700 mb-6">
+          Scale your business exponentially with our enterprise-grade solutions and infrastructure.
+        </p>
+        <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+          Scale Now
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- put this in your HTML file -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Industry Carousel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* core sizes — tweak as needed */
+    .carousel-wrap { height: 520px; } /* container height */
+    .track { display: flex; gap: 28px; will-change: transform; }
+    .card { flex: 0 0 320px; /* card width */ transition: transform .45s cubic-bezier(.2,.9,.2,1), box-shadow .3s; border-radius: 14px; overflow: hidden; }
+    .card-visual { height: 210px; background-size: cover; background-position: center; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+    /* active card style */
+    .card.active { transform: translateY(-18px) scale(1.03); box-shadow: 0 24px 40px rgba(16,24,40,0.18); z-index: 10; }
+    /* detail panel slides up when active */
+    .card .details { transform: translateY(36px); opacity: 0; transition: transform .45s cubic-bezier(.2,.9,.2,1), opacity .35s; }
+    .card.active .details { transform: translateY(0); opacity: 1; }
+    /* bullets */
+    .bullet { width: 8px; height: 8px; background: #fb6f1b; border-radius: 999px; margin-right: 10px; }
+    /* center mask to emphasize center card if you want */
+    .center-mask { position: absolute; left: 50%; transform: translateX(-50%); pointer-events: none; }
+    /* responsive adjustments */
+    @media (max-width: 640px) {
+      .card { flex: 0 0 280px; }
+      .carousel-wrap { height: 620px; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+ <section class="py-20 px-3 text-white" style="background: linear-gradient(180deg,#0b274d 0%, #21385f 45%, #355b88 100%);">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Main Heading -->
+            <h2 class="text-xl md:text-2xl lg:text-3xl tracking-wider font-bold leading-tight mb-8">
+                Build a Reliable Solution That<br>
+                Will Scale and Evolve With Your<br>
+                Business Specific Needs
+            </h2>
+            
+            <!-- Subtitle -->
+            <p class="text-lg md:text-xl text-blue-100 mb-12 leading-relaxed">
+                Get an On-demand team of skilled<br>
+                engineers working for you.
+            </p>
+            
+            <!-- CTA Button -->
+            <button class="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-lg px-8 py-4 rounded-lg transition-colors duration-300 shadow-lg hover:shadow-xl">
+                Let's Discuss
+            </button>
+        </div>
+    </section>
+<section class="bg-[#fdf8f3] py-12 px-4 text-gray-900">
+  <div class="max-w-xl mx-auto text-center mb-8">
+    <h2 class="text-2xl font-bold mb-4">AI That Adapts To Your <span class="text-orange-500">Industry</span></h2>
+    <p class="text-base text-gray-700">See how we have helped industry leaders embrace digitalization</p>
+  </div>
+
+  <div class="max-w-6xl mx-auto relative">
+    <!-- viewport -->
+    <div id="carouselViewport" class="relative mx-auto overflow-hidden carousel-wrap">
+      <!-- track -->
+      <div id="carouselTrack" class="track px-6 py-6">
+        <!-- cards will be inserted by markup below -->
+        <!-- Card template -->
+        <div class="card bg-white rounded-xl p-0">
+          <div class="card-visual" style="background-image: url('/public/ai.png')"></div>
+          <div class="p-6 details">
+            <h3 class="text-xl font-medium mb-3 text-center">Energy Sector</h3>
+            <ul class="space-y-3 text-sm text-gray-700 mb-6">
+              <li class="flex items-start"><div class="bullet"></div><span>Smart Grid AI</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Predictive Maintenance</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Sustainability-Driven solutions</span></li>
+            </ul>
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold text-sm w-full">Talk To An Expert</button>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl p-0">
+          <div class="card-visual" style="background-image: url('/public/edu.png')"></div>
+          <div class="p-6 details">
+            <h3 class="text-xl font-medium mb-3 text-center">Education</h3>
+            <ul class="space-y-3 text-sm text-gray-700 mb-6">
+              <li class="flex items-start"><div class="bullet"></div><span>AI-Tutoring</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Automated Grading</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>School Management SaaS</span></li>
+            </ul>
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold text-sm w-full">Talk To An Expert</button>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl p-0">
+          <div class="card-visual" style="background-image: url('/public/health.png')"></div>
+          <div class="p-6 details">
+            <h3 class="text-xl font-medium mb-3 text-center">Healthcare</h3>
+            <ul class="space-y-3 text-sm text-gray-700 mb-6">
+              <li class="flex items-start"><div class="bullet"></div><span>AI-Powered Diagnostic</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Predictive Care Models</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>HIPAA-Compliant Platforms</span></li>
+            </ul>
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold text-sm w-full">Talk To An Expert</button>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl p-0">
+          <div class="card-visual" style="background-image: url('/public/ecom.png')"></div>
+          <div class="p-6 details">
+            <h3 class="text-xl font-medium mb-3 text-center">E-commerce</h3>
+            <ul class="space-y-3 text-sm text-gray-700 mb-6">
+              <li class="flex items-start"><div class="bullet"></div><span>Product Recommendations</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Price Optimization</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Supply Chain Forecasting</span></li>
+            </ul>
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold text-sm w-full">Talk To An Expert</button>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl p-0">
+          <div class="card-visual" style="background-image: url('/public/mine.png')"></div>
+          <div class="p-6 details">
+            <h3 class="text-xl font-medium mb-3 text-center">Mining</h3>
+            <ul class="space-y-3 text-sm text-gray-700 mb-6">
+              <li class="flex items-start"><div class="bullet"></div><span>Predictive Maintenance</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Autonomous Fleet</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Digital Twins</span></li>
+            </ul>
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold text-sm w-full">Talk To An Expert</button>
+          </div>
+        </div>
+
+        <div class="card bg-white rounded-xl p-0">
+          <div class="card-visual" style="background-image: url('/public/bank.png')"></div>
+          <div class="p-6 details">
+            <h3 class="text-xl font-medium mb-3 text-center">BFSI</h3>
+            <ul class="space-y-3 text-sm text-gray-700 mb-6">
+              <li class="flex items-start"><div class="bullet"></div><span>Compliance Automation</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>AI Fraud Detection</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Hyper-Personalised Banking</span></li>
+            </ul>
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold text-sm w-full">Talk To An Expert</button>
+          </div>
+        </div>
+
+        <!-- duplicate set for seamless loop (clone of above) -->
+        <div class="card bg-white rounded-xl p-0">
+          <div class="card-visual" style="background-image: url('/public/ai.png')"></div>
+          <div class="p-6 details">
+            <h3 class="text-xl font-medium mb-3 text-center">Energy Sector</h3>
+            <ul class="space-y-3 text-sm text-gray-700 mb-6">
+              <li class="flex items-start"><div class="bullet"></div><span>Smart Grid AI</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Predictive Maintenance</span></li>
+              <li class="flex items-start"><div class="bullet"></div><span>Sustainability-Driven solutions</span></li>
+            </ul>
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold text-sm w-full">Talk To An Expert</button>
+          </div>
+        </div>
+
+        <!-- ... you may duplicate more if needed for smoother loop -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const viewport = document.getElementById('carouselViewport');
+  const track = document.getElementById('carouselTrack');
+  let cards = Array.from(track.children);
+  const originalCount = 6; // number of unique cards (before clones)
+  let index = 0;
+  let animating = false;
+  let timer = null;
+  const gap = 28; // must match your CSS gap between cards
+  const speedMs = 5000;
+
+  // compute card width dynamically (cards may be responsive)
+  function cardMetrics() {
+    cards = Array.from(track.children);
+    return {
+      cardWidth: cards[0].getBoundingClientRect().width
+    };
+  }
+
+  // center a specific card index (index within the track children array)
+  function centerCard(i, withTransition = true) {
+    const { cardWidth } = cardMetrics();
+    const card = cards[i];
+    if (!card) return;
+    const vpWidth = viewport.clientWidth;
+
+    // card.offsetLeft is relative to track, compute card center relative to track
+    const cardCenterRelativeToTrack = card.offsetLeft + card.offsetWidth / 2;
+
+    // We want cardCenterRelativeToTrack to align with viewport center (vpWidth/2)
+    const translateX = (vpWidth / 2) - cardCenterRelativeToTrack;
+
+    if (withTransition) {
+      track.style.transition = 'transform .6s cubic-bezier(.2,.9,.2,1)';
+    } else {
+      track.style.transition = 'none';
+    }
+    track.style.transform = `translateX(${translateX}px)`;
+
+    // update index and active classes after transition (or immediately if no transition)
+    if (!withTransition) {
+      updateActive();
+    } else {
+      animating = true;
+      track.addEventListener('transitionend', function onEnd () {
+        animating = false;
+        track.removeEventListener('transitionend', onEnd);
+        // if we've advanced beyond original items (due to clones), wrap back
+        if (index >= originalCount) {
+          index = index - originalCount;
+          // immediate reset to equivalent original card
+          centerCard(index, false);
+        } else if (index < 0) {
+          index = index + originalCount;
+          centerCard(index, false);
+        } else {
+          updateActive();
+        }
+      }, { once: true });
+    }
+  }
+
+  // find closest card to center and set active class
+  function updateActive() {
+    const vpRect = viewport.getBoundingClientRect();
+    const vpCenter = vpRect.left + vpRect.width / 2;
+    cards.forEach(c => c.classList.remove('active'));
+    let closest = null;
+    let minDist = Infinity;
+    cards.forEach(card => {
+      const r = card.getBoundingClientRect();
+      const cardCenter = r.left + r.width / 2;
+      const dist = Math.abs(cardCenter - vpCenter);
+      if (dist < minDist) { minDist = dist; closest = card; }
+    });
+    if (closest) closest.classList.add('active');
+  }
+
+  function next() {
+    if (animating) return;
+    index++;
+    // clamp index within track length (we'll handle wrap after transition)
+    if (index >= cards.length) index = 0;
+    centerCard(index, true);
+  }
+
+  function startAuto() {
+    stopAuto();
+    timer = setInterval(next, speedMs);
+  }
+  function stopAuto() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  // click on a card centers it and updates index
+  function attachCardClicks() {
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        if (animating) return;
+        index = i;
+        centerCard(index, true);
+      });
+    });
+  }
+
+  // initialize and center first card
+  function init() {
+    // recalc cards (in case DOM changed)
+    cards = Array.from(track.children);
+
+    // center index 0 initially (or pick a different starting index)
+    index = 0;
+    // use a tiny timeout so styles/images are loaded and sizes stable
+    setTimeout(() => {
+      centerCard(index, false);
+      updateActive();
+      attachCardClicks();
+      startAuto();
+    }, 60);
+  }
+
+  // responsive handling
+  window.addEventListener('resize', () => {
+    // temporarily disable transition while we recalc
+    track.style.transition = 'none';
+    // re-get cards and recenter
+    cards = Array.from(track.children);
+    centerCard(index, false);
+    updateActive();
+    // restart autoscroll so timings reset
+    stopAuto();
+    startAuto();
+  });
+
+  // pause on hover/touch
+  viewport.addEventListener('mouseenter', stopAuto);
+  viewport.addEventListener('mouseleave', startAuto);
+  viewport.addEventListener('touchstart', stopAuto, { passive: true });
+  viewport.addEventListener('touchend', startAuto, { passive: true });
+
+  // start
+  window.addEventListener('load', init);
+})();
+</script>
+
+
+</body>
+</html>
+
+
+  <!-- Industry CTA Section -->
+<section class="py-12 px-4">
+  <div class="max-w-lg mx-auto">
+    <div class="rounded-2xl overflow-hidden p-6 text-center"
+         style="background: linear-gradient(180deg,#0b274d 0%, #21385f 45%, #355b88 100%);">
+      <!-- Heading -->
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-white mb-6">
+        Wondering How Well<br/>
+        We Know Your<br />
+        Industry?
+      </h2>
+
+      <!-- Description -->
+      <p class="text-sm sm:text-base text-gray-200 max-w-[36rem] mx-auto leading-relaxed mb-8">
+        Spanning across 10+ verticals and 25+ technologies, our team has designed and
+        established innovative solutions to suit even the most unique needs.
+      </p>
+
+      <!-- Button -->
+      <button class="mx-auto inline-block bg-orange-600 hover:bg-orange-700 text-white font-semibold
+                     rounded-xl px-8 py-3 text-base shadow-lg transition-colors">
+        Let’s Discuss
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- Team Section (no shadows, blended images) -->
+<section class="bg-[#fdf8f3] py-12 px-4 text-gray-900">
+  <div class="max-w-md mx-auto text-center">
+
+    <!-- Section Title -->
+    <h2 class="text-2xl sm:text-3xl font-bold leading-snug mb-10">
+      The Experts Who Make <br />
+      <span class="text-orange-600">Innovation Possible</span> — <br />
+      Meet Them
+    </h2>
+
+    <!-- Main Profile Image (no shadow) -->
+    <div id="mainProfile" class="w-48 h-64 mx-auto mb-6 rounded-lg overflow-hidden bg-transparent">
+      <img id="mainProfileImg" src="/public/anmolb.png" alt="Anmol Jain"
+           class="w-full h-full object-cover blend-image" />
+    </div>
+
+    <!-- Small Thumbnails (no background, no shadow) -->
+    <div id="thumbs" class="flex justify-center space-x-6 mb-6 mt-10">
+      <img src="/public/anmolb.png" alt="Anmol Jain"
+           class="w-14 h-14 rounded-full object-cover cursor-pointer thumb-image"
+           data-name="Anmol Jain" data-role="CEO" data-desc="Anmol Jain, CEO of Infutrix, is a dynamic leader with a vision to transform businesses through innovation and technology. With a strong foundation in leadership and product strategy, he drives execution and growth." />
+
+      <img src="/public/zoya.png" alt="Zoya Sharma"
+           class="w-14 h-14 rounded-full object-cover cursor-pointer thumb-image"
+           data-name="Zoya Sharma" data-role="Head of AI" data-desc="Zoya leads our AI research team, specialising in scalable ML pipelines and model interpretability. She focuses on production-readiness and ethical AI." />
+
+      <img src="/public/ab.png" alt="Ab Singh"
+           class="w-14 h-14 rounded-full object-cover cursor-pointer thumb-image"
+           data-name="Ab Singh" data-role="CTO" data-desc="Ab oversees engineering and cloud architecture, ensuring robust, secure platforms and best-in-class developer experience." />
+    </div>
+
+    <!-- Name & Role -->
+    <h3 id="personName" class="text-2xl font-bold text-gray-900">Anmol Jain</h3>
+    <div id="personRole" class="text-orange-600 font-bold text-lg mb-4">CEO</div>
+
+    <!-- Description -->
+    <p id="personDesc" class="text-sm text-gray-700 leading-relaxed max-w-md mx-auto">
+      Anmol Jain, CEO of Infutrix, is a dynamic leader with a vision to transform businesses through 
+      innovation and technology. With a strong foundation in [insert expertise], he drives strategy and 
+      execution seamlessly.
+    </p>
+
+  </div>
+</section>
+
+<style>
+  /* No shadows at all */
+  #mainProfile, #thumbs img, .thumb-image { box-shadow: none !important; }
+
+  /* Blending the main image with the page */
+  .blend-image {
+    /* Choose the blend mode that best fits your background:
+       - 'screen' works well on light backgrounds (brightens / blends)
+       - 'multiply' darkens and adds depth on darker backgrounds
+       - 'overlay' gives contrast boost
+    */
+    mix-blend-mode: screen;     /* <-- default, change to multiply/overlay as needed */
+    opacity: 0.95;
+    transition: filter .25s ease, opacity .25s ease;
+    /* slight rounding to match card */
+    border-radius: 12px;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+/* Make images render normally (no blend) */
+.blend-image, .thumb-image {
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  z-index: 1;
+  display: block;
+}
+#mainProfile { background: transparent; }
+
+  /* Thumbnail styling — transparent circles that blend */
+  .thumb-image {
+    background: transparent;
+    border: 1px solid rgba(16,24,40,0.04); /* subtle edge so they still read as circles */
+    mix-blend-mode: screen;    /* <-- match main image or pick 'multiply' */
+    opacity: 0.95;
+    transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+  }
+
+  /* clickable affordance: subtle scale + brighten on hover/focus */
+  .thumb-image:hover,
+  .thumb-image:focus {
+    transform: translateY(-4px) scale(1.03);
+    filter: brightness(1.06);
+    opacity: 1;
+    outline: none;
+  }
+
+  /* active thumbnail indicator (no heavy shadow) */
+  .thumb-image.active {
+    box-shadow: none !important;
+    transform: translateY(-4px) scale(1.06);
+    border-color: rgba(251,111,27,0.95); /* orange border to show active */
+  }
+
+  /* remove default image drag highlight on iOS */
+  img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }
+
+  /* small responsive tweak if needed */
+  @media (max-width: 640px) {
+    .blend-image { opacity: 0.98; }
+    .thumb-image { width: 48px; height: 48px; }
+  }
+</style>
+
+<script>
+  // thumbnail -> main profile swap (same as before) with active class toggling
+  (function () {
+    const thumbs = document.querySelectorAll('#thumbs img');
+    const mainImg = document.getElementById('mainProfileImg');
+    const nameEl = document.getElementById('personName');
+    const roleEl = document.getElementById('personRole');
+    const descEl = document.getElementById('personDesc');
+
+    function setActiveThumb(el) {
+      thumbs.forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    thumbs.forEach(thumb => {
+      // set initial active if match
+      if (thumb.getAttribute('src') === mainImg.getAttribute('src')) setActiveThumb(thumb);
+
+      thumb.addEventListener('click', () => {
+        // update main image and text
+        mainImg.src = thumb.getAttribute('src');
+        mainImg.alt = thumb.alt || '';
+        nameEl.textContent = thumb.dataset.name || nameEl.textContent;
+        roleEl.textContent = thumb.dataset.role || roleEl.textContent;
+        descEl.textContent = thumb.dataset.desc || descEl.textContent;
+
+        // active styling
+        setActiveThumb(thumb);
+      });
+    });
+  })();
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFUTRIX Trust Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+     <section class="bg-white py-16 px-4 text-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <!-- Title -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">
+                    Reasons To Trust <br>
+                    <span class="font-black">IN<span class="text-orange-500">FUT</span>RIX</span> 
+                    For Your <span class="text-orange-500">Next Project</span>
+                </h2>
+                <p class="text-lg text-gray-600 mt-6 max-w-3xl mx-auto leading-relaxed">
+                    Guided by a disciplined approach and experience to build solutions across industries 
+                    and business-stages, showing why clients trust us.
+                </p>
+            </div>
+
+            <!-- Cards - Mobile: Horizontal Scroll, Desktop: Grid Layout -->
+            <div class="flex overflow-x-auto space-x-6 pb-4 md:grid md:grid-cols-2 xl:grid-cols-4 md:gap-8 md:space-x-0 md:overflow-x-visible md:pb-0 ">
+                
+                <!-- Card 1: Leading Innovation -->
+                <div class="bg-[#fdf8f3] rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 flex-shrink-0 w-80 md:w-auto">
+                    <div class="w-16 h-16 mb-6  rounded-xl flex items-center justify-center">
+                        <img src="/public/1st.gif" alt="Leading Innovation Icon" class="w-8 h-8 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 leading-tight">Leading Innovation<br>With IITian Expertise</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        We don't just develop solutions, but manage the most complex challenges with 
+                        elite engineering minds spearheaded by IIT-alumni.
+                    </p>
+                </div>
+
+                <!-- Card 2: Global Leadership -->
+                <div class="bg-[#fdf8f3] rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 flex-shrink-0 w-80 md:w-auto">
+                    <div class="w-16 h-16 mb-6  rounded-xl flex items-center justify-center">
+                        <img src="/public/2.gif" alt="Global Leadership Icon" class="w-8 h-8 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 leading-tight">50+ Years Of<br>Combined Global<br>Leadership</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        We leverage decades of C-suite experience across 
+                        geographies to guide every project with strategic clarity 
+                        and real-world insights.
+                    </p>
+                </div>
+
+                <!-- Card 3: Path-Breaking Products -->
+                <div class="bg-[#fdf8f3] rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 flex-shrink-0 w-80 md:w-auto">
+                    <div class="w-16 h-16 mb-6  rounded-xl flex items-center justify-center">
+                        <img src="/public/three.gif" alt="Path-Breaking Products Icon" class="w-8 h-8 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 leading-tight">Building Path-Breaking<br>Products</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        We create technology that transforms businesses and drives 
+                        measurable impact across industries and market segments.
+                    </p>
+                </div>
+
+                <!-- Card 4: Execution Excellence -->
+                <div class="bg-[#fdf8f3] rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 flex-shrink-0 w-80 md:w-auto">
+                    <div class="w-16 h-16 mb-6  rounded-xl flex items-center justify-center">
+                        <img src="/public/four.gif" alt="Execution Excellence Icon" class="w-8 h-8 object-contain">
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 leading-tight">Execute With First<br>Principles And Agile<br>Precision</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        We combine rigorous problem-solving with structured 
+                        methodologies to deliver reliable, scalable results.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+
+
+
+  <!-- FAQ Section -->
+<section class="bg-[#fdf8f3] py-16 px-4 text-gray-900">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        Frequently Asked <span class="text-orange-500">Questions?</span>
+      </h2>
+      <p class="text-base text-gray-700 leading-relaxed">
+        At Infutrix, the brightest minds drive every breakthrough that creates real business impact.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <!-- FAQ Item 1 -->
+      <div class="faq-item border-2 border-orange-400 rounded-xl p-4 bg-[#fdf8f3]" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-content-0">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-semibold text-gray-900 pr-4">
+            Do You Offer Digital Transformation Consulting with AI-Driven Strategies?
+          </h3>
+          <div class="faq-icon w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4 text-white transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="faq-content-0" class="faq-content mt-3 text-gray-600 text-sm leading-relaxed" aria-hidden="true">
+          Yes, Infutrix Provides Digital Transformation Consulting That Integrates AI Development Services At Its Core. We Analyze Your Existing Systems, Design AI-First Roadmaps, And Implement Tailored IT Services And Solutions That Future-Proof Your Business.
+        </div>
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div class="faq-item border-2 border-orange-400 rounded-xl p-5 bg-[#fdf8f3]" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-content-1">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-semibold text-gray-900 pr-4">
+            What Makes Infutrix The Right Software Development Company For My Business?
+          </h3>
+          <div class="faq-icon w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4 text-white transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="faq-content-1" class="faq-content mt-3 text-gray-600 text-sm leading-relaxed" aria-hidden="true">
+          Infutrix Is A Forward-Thinking Software Development Company Specializing In AI Development Services. We Combine Digital Transformation Consulting With Innovative IT Services And Solutions To Help Businesses Streamline Operations, Boost Efficiency, And Scale Faster.
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div class="faq-item border-2 border-orange-400 rounded-xl p-5 bg-[#fdf8f3]" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-content-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-semibold text-gray-900 pr-4">
+            Which Industries Benefit Most From Infutrix AI Development Services?
+          </h3>
+          <div class="faq-icon w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4 text-white transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="faq-content-2" class="faq-content mt-3 text-gray-600 text-sm leading-relaxed" aria-hidden="true">
+          From Manufacturing And Logistics To Healthcare, Retail, And Fintech — Infutrix Applies Custom Software Development Services, Digital Transformation Consulting, And AI Solutions For Business Across Industries.
+        </div>
+      </div>
+
+      <!-- FAQ Item 4 -->
+      <div class="faq-item border-2 border-orange-400 rounded-xl p-5 bg-[#fdf8f3]" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-content-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-semibold text-gray-900 pr-4 leading-tight">
+            What Types Of Custom Software<br />Development Services Do You Provide?
+          </h3>
+          <div class="faq-icon w-9 h-9 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4 text-white transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+        <div id="faq-content-3" class="faq-content mt-3 text-gray-600 text-sm leading-relaxed" aria-hidden="true">
+          We Deliver Custom Software Development Services Enriched With AI Capabilities. From Enterprise Apps And Predictive Analytics Platforms To Smart Automation Tools And AI-Powered CRMs, Infutrix Builds Solutions That Are Scalable, Secure, And Industry-Specific.
+        </div>
+      </div>
+
+      <!-- FAQ Item 5 -->
+      <div class="faq-item border-2 border-orange-400 rounded-xl p-5 bg-[#fdf8f3]" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-content-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-semibold text-gray-900 pr-4">
+            How does Infutrix Combine IT Services and Solutions with AI Development?
+          </h3>
+          <div class="faq-icon w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4 text-white transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+        <div id="faq-content-4" class="faq-content mt-3 text-gray-600 text-sm leading-relaxed" aria-hidden="true">
+          Our Approach Merges Traditional IT Services And Solutions With Cutting-Edge AI Development Services. This Ensures Businesses Not Only Upgrade Their Systems But Also Gain Intelligent Features Like Machine Learning Models, Recommendation Engines, And Predictive Analytics For Long-Term Success.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Styles for slide animation (keeps Tailwind for layout) -->
+<style>
+  /* Initially hide answers */
+  .faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 320ms ease, padding 320ms ease;
+    padding-top: 0;
+  }
+
+  /* When active, allow content to expand.
+     max-height should be large enough to contain your content (or compute dynamically in JS). */
+  .faq-item.active .faq-content {
+    padding-top: 12px;
+    max-height: 600px; /* enough for most content — adjust if needed */
+  }
+
+  /* Rotate chevron when item active */
+  .faq-item .faq-icon svg {
+    transform: rotate(0deg);
+  }
+  .faq-item.active .faq-icon svg {
+    transform: rotate(180deg);
+  }
+</style>
+
+<!-- JS: toggleFaq (close all, open clicked; updates aria and smooth scroll) -->
+<script>
+  function toggleFaq(element) {
+    const isCurrentlyActive = element.classList.contains('active');
+
+    // Close all FAQ items first
+    const allFaqItems = document.querySelectorAll('.faq-item');
+    allFaqItems.forEach(item => {
+      if (item === element) return; // skip clicked for now
+      item.classList.remove('active');
+      item.setAttribute('aria-expanded', 'false');
+      const idx = item.getAttribute('aria-controls');
+      if (idx) {
+        const contentEl = document.getElementById(idx);
+        if (contentEl) contentEl.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // Toggle clicked item
+    if (!isCurrentlyActive) {
+      element.classList.add('active');
+      element.setAttribute('aria-expanded', 'true');
+      const contentId = element.getAttribute('aria-controls');
+      if (contentId) {
+        const contentEl = document.getElementById(contentId);
+        if (contentEl) contentEl.setAttribute('aria-hidden', 'false');
+      }
+
+      // Smooth scroll to the FAQ item after a short delay to allow animation
+      setTimeout(() => {
+        const elementTop = element.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = elementTop - 100; // 100px offset from top
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }, 220);
+
+    } else {
+      // was active -> close it
+      element.classList.remove('active');
+      element.setAttribute('aria-expanded', 'false');
+      const contentId = element.getAttribute('aria-controls');
+      if (contentId) {
+        const contentEl = document.getElementById(contentId);
+        if (contentEl) contentEl.setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+
+  // keyboard accessibility: allow Enter / Space to toggle same as click
+  document.addEventListener('DOMContentLoaded', function () {
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach((item, index) => {
+      // ensure aria-controls and ids exist (already set in markup above)
+      const content = item.querySelector('.faq-content');
+      if (content && !content.id) {
+        content.id = `faq-content-${index}`;
+        item.setAttribute('aria-controls', content.id);
+      }
+
+      // keyboard support for Enter/Space
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFaq(item);
+        }
+      });
+    });
+  });
+
+  // optional: polyfill for smooth scroll on older browsers (same as your previous)
+  if (!('scrollBehavior' in document.documentElement.style)) {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/gh/iamdustan/smoothscroll@1.4.10/src/smoothscroll.js';
+    document.head.appendChild(script);
+  }
+
+  // handle resize - if active item exists, re-scroll to it (recalculates offset)
+  let resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      const activeItem = document.querySelector('.faq-item.active');
+      if (activeItem) {
+        const elementTop = activeItem.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = elementTop - 100;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+    }, 250);
+  });
+</script>
+
+    <!-- Final CTA Section -->
+   <section class="bg-navy mx-4 rounded-xl mb-8">
+  <div class="px-6 py-12 text-center "style="background: linear-gradient(180deg, #0b274d 0%, #21385f 45%, #355b88 100%);">
+    <div class="w-16 h-20 b bg-opacity-70 rounded-full flex items-center justify-center mx-auto mb-6">
+      <!-- image replaces the orange circle -->
+      <img src="/public/hi.png" alt="logo" class="w-20 h-20 rounded-full object-cover" />
+    </div>
+
+    <h2 class="text-xl font-bold text-white mb-6 leading-tight">
+      Let's Build Your Scalable Solution Today
+    </h2>
+
+    <button class="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-semibold text-base transition-colors">
+      Consult Now
+    </button>
+  </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="bg-[#fdf8f3] px-4 pb-8">
+      <div class="max-w-sm mx-auto">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+         <div class="flex items-center justify-center mb-6">
+  <a href="/" aria-label="Go to homepage">
+    <img src="/public/image.png" class="h-16 mt-4"  >   
+  </a>
+</div>
+          <p class="text-sm text-gray-700 mb-6">
+            Innovative solutions, expert teams, and seamless delivery to fuel your business growth.
+          </p>
+          
+          <!-- Email Signup -->
+          <div class="flex mb-6">
+            <input type="email" placeholder="Enter Your Email Address" class="flex-1 px-4 py-3 rounded-l-lg border border-gray-300 text-sm">
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-r-lg font-semibold text-sm transition-colors">
+              Submit
+            </button>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="grid grid-cols-3 gap-6 mb-8">
+          <!-- Industries -->
+          <div>
+            <h3 class="text-orange-500 font-bold text-sm mb-4">Industries</h3>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-700">Healthcare</a></li>
+              <li><a href="#" class="text-gray-700">Education</a></li>
+              <li><a href="#" class="text-gray-700">E-Commerce</a></li>
+              <li><a href="#" class="text-gray-700">SAAS</a></li>
+              <li><a href="#" class="text-gray-700">Travel</a></li>
+              <li><a href="#" class="text-gray-700">Entertainment</a></li>
+              <li><a href="#" class="text-gray-700">Insurance</a></li>
+              <li><a href="#" class="text-gray-700">Manufacturing</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h3 class="text-orange-500 font-bold text-sm mb-4">Services</h3>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-700">Artificial Intelligence</a></li>
+              <li><a href="#" class="text-gray-700">IoT</a></li>
+              <li><a href="#" class="text-gray-700">Web 3</a></li>
+              <li><a href="#" class="text-gray-700">Blockchain</a></li>
+            </ul>
+          </div>
+
+          <!-- Resources -->
+          <div>
+            <h3 class="text-orange-500 font-bold text-sm mb-4">Resources</h3>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-700">About us</a></li>
+              <li><a href="#" class="text-gray-700">Blogs</a></li>
+              <li><a href="#" class="text-gray-700">Career</a></li>
+              <li><a href="#" class="text-gray-700">Offshore</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start space-x-3">
+            <div class="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+              </svg>
+            </div>
+            <p class="text-gray-700 text-sm">E-314, Infutrix Technologies, Sector -75, Mohali, India</p>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <div class="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+              </svg>
+            </div>
+            <p class="text-gray-700 text-sm">sales@infutrix.com</p>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <div class="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+              </svg>
+            </div>
+            <p class="text-gray-700 text-sm">+91 9056822276</p>
+          </div>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="flex justify-center space-x-4 mb-6">
+          <a href="#" class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+            </svg>
+          </a>
+          <a href="#" class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="#" class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.750.097.118.112.221.083.342-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.758-1.378l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Copyright -->
+         
+       <div class="border-t border-gray-300 pt-6">
+                <div class="flex flex-wrap justify-center items-center gap-4 text-sm text-gray-600 mb-4">
+                    <a href="#" class="hover:text-gray-900">• Terms and Conditions</a>
+                    <a href="#" class="hover:text-gray-900">• Privacy Policy</a>
+                    <a href="#" class="hover:text-gray-900">• Sitemap</a>
+                </div>
+                <p class="text-center text-sm text-gray-600">
+                    © 2025 Infutrix Tech Pvt Ltd. All rights reserved.
+                </p>
+            </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        const slider = document.getElementById("industry-slider");
+        if (!slider) return;
+
+        // Stop any CSS animations
+        slider.classList.remove("animate-slide");
+        slider.style.animation = "none";
+
+        const viewport = slider.parentElement;
+        const getCards = () =>
+          Array.from(slider.querySelectorAll(".carousel-card-animated"));
+        if (!getCards().length) return;
+
+        const originalCount =
+          Math.floor(getCards().length / 2) || getCards().length;
+        const transitionMs = 800; // Slightly longer for smoother feel
+        const holdMs = 2000;
+        let currentIndex = 0;
+        let interval = null;
+        let isAnimating = false;
+
+        function getCardWidth() {
+          const card = getCards()[0];
+          const style = getComputedStyle(card);
+          const marginRight = parseFloat(style.marginRight) || 0;
+          return card.offsetWidth + marginRight;
+        }
+
+        function getBaseCenterOffset(cardWidth) {
+          return viewport.offsetWidth / 2 - cardWidth / 2;
+        }
+
+        function setTransform(index, useTransition = false) {
+          const cardWidth = getCardWidth();
+          const baseOffset = getBaseCenterOffset(cardWidth);
+          const translateX = baseOffset - index * cardWidth;
+
+          if (useTransition) {
+            slider.style.transition = `transform ${transitionMs}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+          } else {
+            slider.style.transition = "none";
+          }
+
+          slider.style.transform = `translate3d(${translateX}px, 0, 0)`;
+
+          // Force reflow if no transition
+          if (!useTransition) {
+            slider.getBoundingClientRect();
+          }
+        }
+
+        function updateActiveCard() {
+          const cards = getCards();
+          cards.forEach((card) => card.classList.remove("active"));
+
+          const viewportRect = viewport.getBoundingClientRect();
+          const viewportCenter = viewportRect.left + viewportRect.width / 2;
+
+          let activeCard = null;
+          let minDistance = Infinity;
+
+          cards.forEach((card) => {
+            const cardRect = card.getBoundingClientRect();
+            const cardCenter = cardRect.left + cardRect.width / 2;
+            const distance = Math.abs(cardCenter - viewportCenter);
+
+            if (distance < minDistance) {
+              minDistance = distance;
+              activeCard = card;
+            }
+          });
+
+          if (activeCard) {
+            activeCard.classList.add("active");
+          }
+        }
+
+        function moveToNext() {
+          if (isAnimating) return;
+
+          isAnimating = true;
+          currentIndex++;
+
+          // Check if we need to loop back
+          if (currentIndex >= originalCount) {
+            // Move to the duplicate section first
+            setTransform(currentIndex, true);
+
+            // After the transition, snap back to beginning
+            setTimeout(() => {
+              currentIndex = 0;
+              setTransform(currentIndex, false);
+              isAnimating = false;
+              updateActiveCard();
+            }, transitionMs);
+          } else {
+            // Normal forward movement
+            setTransform(currentIndex, true);
+            setTimeout(() => {
+              isAnimating = false;
+              updateActiveCard();
+            }, transitionMs);
+          }
+        }
+
+        function startCarousel() {
+          if (interval) return;
+          interval = setInterval(moveToNext, holdMs + transitionMs);
+        }
+
+        function stopCarousel() {
+          if (interval) {
+            clearInterval(interval);
+            interval = null;
+          }
+        }
+
+        // Event listeners for pause on hover
+        viewport.addEventListener("mouseenter", stopCarousel);
+        viewport.addEventListener("mouseleave", startCarousel);
+
+        // Pause on interaction
+        slider.addEventListener("pointerdown", stopCarousel);
+        document.addEventListener("pointerup", () => {
+          if (!viewport.matches(":hover")) {
+            startCarousel();
+          }
+        });
+
+        // Handle resize
+        window.addEventListener("resize", () => {
+          setTransform(currentIndex, false);
+          setTimeout(updateActiveCard, 50);
+        });
+
+        // Initialize
+        setTransform(0, false);
+        updateActiveCard();
+
+        // Start after a delay
+        setTimeout(startCarousel, 1500);
+      })();
+    </script>
+  </body>
+</html>
